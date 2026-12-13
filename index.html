@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Virtual Studio</title>
   <style>
-    :root { --verde: #059669; --verde-oscuro: #065f46; --verde-hover: #047857; --fondo: #f8fafc; --texto: #0f172a; --gris: #475569; --borde: #e2e8f0; }
+    :root { --verde: #059669; --verde-oscuro: #065f46; --fondo: #f8fafc; --texto: #0f172a; --gris: #475569; --borde: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
     body { background: var(--fondo); color: var(--texto); line-height: 1.5; }
@@ -16,25 +16,20 @@
     .search-box { flex: 1; max-width: 400px; }
     .search-box input { width: 100%; background: #f1f5f9; border: 1px solid transparent; padding: 10px 18px; border-radius: 99px; font-size: 0.9rem; outline: none; }
     .btn-wa { background: var(--verde); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.875rem; padding: 10px 20px; border-radius: 99px; }
-    
-    /* Carrusel Hero */
     .hero { position: relative; background: linear-gradient(135deg, #064e3b, #065f46, #0f766e); color: #fff; padding: 48px 20px 56px; overflow: hidden; }
-    .hero-c { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; transition: opacity 0.3s ease; }
+    .hero-c { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
     .hero-c.single { grid-template-columns: 1fr; max-width: 780px; }
     .badge { display: inline-block; background: rgba(16,185,129,0.2); border: 1px solid rgba(110,231,183,0.3); color: #a7f3d0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 6px 14px; border-radius: 99px; margin-bottom: 14px; }
     .hero h1 { font-size: 2.4rem; font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
     .hero p { color: #d1fae5; font-size: 1.05rem; margin-bottom: 24px; }
     .btn-hero { display: inline-block; background: #fff; color: var(--verde-oscuro); font-weight: 700; padding: 13px 26px; border-radius: 99px; text-decoration: none; }
     .hero-img { width: 100%; max-height: 290px; object-fit: cover; border-radius: 18px; box-shadow: 0 18px 30px rgba(0,0,0,0.25); }
-    .hero-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.18); border: none; color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: none; align-items: center; justify-content: center; }
-    .hero-nav:hover { background: rgba(255,255,255,0.35); }
+    .hero-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: none; color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; display: none; align-items: center; justify-content: center; }
     .hero-prev { left: 16px; }
     .hero-next { right: 16px; }
     .hero-dots { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
     .dot { width: 10px; height: 10px; border-radius: 99px; background: rgba(255,255,255,0.35); border: none; cursor: pointer; transition: 0.25s; }
     .dot.active { width: 26px; background: #fff; }
-
-    /* Catálogo */
     .sec-h { max-width: 1150px; margin: 36px auto 18px; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     .sec-h h2 { font-size: 1.55rem; font-weight: 800; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -50,6 +45,7 @@
     .c-title { font-size: 1.15rem; font-weight: 800; margin: 6px 0 8px; }
     .c-desc { font-size: 0.9rem; color: var(--gris); }
     .c-foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; }
+    .p-lbl { font-size: 0.75rem; color: #94a3b8; display: block; }
     .p-val { font-size: 1.35rem; font-weight: 800; }
     .btn-buy { background: var(--verde); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 11px 22px; border-radius: 99px; }
     footer { background: #fff; border-top: 1px solid var(--borde); padding: 28px 20px; text-align: center; font-size: 0.875rem; color: #64748b; }
@@ -57,40 +53,29 @@
   </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-c">
-      <div class="brand"><span class="brand-bar"></span><span id="store-name">Virtual Studio</span></div>
-      <div class="search-box"><input id="q" type="text" placeholder="Buscar productos digitales..."></div>
-      <a id="wa-top" href="#catalogo" class="btn-wa">Atención WhatsApp</a>
-    </div>
-  </nav>
-
+  <nav><div class="nav-c"><div class="brand"><span class="brand-bar"></span><span id="store-name">Virtual Studio</span></div><div class="search-box"><input id="q" type="text" placeholder="Buscar productos digitales..."></div><a id="wa-top" href="#catalogo" class="btn-wa">Atención WhatsApp</a></div></nav>
   <section class="hero">
-    <button class="hero-nav hero-prev" id="prev-slide" aria-label="Anterior">‹</button>
+    <button class="hero-nav hero-prev" id="prev-slide">‹</button>
     <div class="hero-c single" id="hero-box">
-      <div>
-        <span class="badge" id="h-badge">Descarga digital inmediata</span>
-        <h1 id="h-title">Impulsa tus resultados hoy mismo</h1>
-        <p id="h-sub">Explora nuestro catálogo digital y recibe tu acceso directo por WhatsApp en minutos.</p>
-        <a href="#catalogo" class="btn-hero">Ver catálogo</a>
-      </div>
+      <div><span class="badge" id="h-badge">Descarga digital inmediata</span><h1 id="h-title">Impulsa tus resultados hoy mismo</h1><p id="h-sub">Explora nuestro catálogo digital y recibe tu acceso directo por WhatsApp en minutos.</p><a href="#catalogo" class="btn-hero">Ver catálogo</a></div>
       <div id="h-img-box" style="display:none;"><img id="h-img" src="" alt="Banner" class="hero-img"></div>
     </div>
-    <button class="hero-nav hero-next" id="next-slide" aria-label="Siguiente">›</button>
+    <button class="hero-nav hero-next" id="next-slide">›</button>
     <div class="hero-dots" id="hero-dots"></div>
   </section>
-
-  <section id="catalogo" class="sec-h">
-    <h2>Productos destacados para ti</h2>
-    <div id="cats" class="filters"></div>
-  </section>
+  <section id="catalogo" class="sec-h"><h2>Productos destacados para ti</h2><div id="cats" class="filters"></div></section>
   <main class="grid" id="grid"></main>
   <footer><p id="f-copy">© 2026 Virtual Studio. Todos los derechos reservados.</p></footer>
-
-  <script>
+    <script>
     let items = [], cfg = {}, catSel = 'Todos', slides = [], slideIdx = 0, slideTimer;
     const wa = (p, t) => 'https://' + 'wa.me/' + String(p || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
     const imgUrl = p => !p ? '' : (p.startsWith('http') ? p : '/' + p.replace(/^\/+/, ''));
+    const el = (tag, cls, txt) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt !== undefined) n.textContent = txt;
+      return n;
+    };
 
     function showSlide(n) {
       if (!slides.length) return;
@@ -99,8 +84,7 @@
       document.getElementById('h-badge').textContent = s.etiqueta || 'Descarga digital inmediata';
       document.getElementById('h-title').textContent = s.titulo || 'Impulsa tus resultados hoy mismo';
       document.getElementById('h-sub').textContent = s.subtitulo || '';
-      const box = document.getElementById('hero-box');
-      const imgBox = document.getElementById('h-img-box');
+      const box = document.getElementById('hero-box'), imgBox = document.getElementById('h-img-box');
       if (s.imagen) {
         document.getElementById('h-img').src = imgUrl(s.imagen);
         imgBox.style.display = 'block';
@@ -119,8 +103,7 @@
       const dots = document.getElementById('hero-dots');
       dots.innerHTML = '';
       slides.forEach((_, i) => {
-        const b = document.createElement('button');
-        b.className = 'dot' + (i === 0 ? ' active' : '');
+        const b = el('button', 'dot' + (i === 0 ? ' active' : ''));
         b.onclick = () => { showSlide(i); resetTimer(); };
         dots.appendChild(b);
       });
@@ -139,8 +122,61 @@
       const s = document.getElementById('q').value.toLowerCase();
       g.innerHTML = '';
       items.filter(p => (catSel === 'Todos' || (p.categoria || 'General') === catSel) && ((p.titulo || '').toLowerCase().includes(s) || (p.descripcion || '').toLowerCase().includes(s))).forEach(p => {
-        const link = wa(cfg.whatsapp, `Hola, quiero comprar: *${p.titulo}* (${p.precio})`);
-        const src = imgUrl(p.imagen);
-        g.innerHTML += `<div class="card">
-          ${src ? `<div class="card-img">${p.etiqueta ? `<span class="c-badge">${p.etiqueta}</span>` : ''}<img src="${src}" alt="${p.titulo}"></div>` : ''}
-          <div class="c-body">
+        const card = el('div', 'card'), src = imgUrl(p.imagen);
+        if (src) {
+          const imgBox = el('div', 'card-img');
+          if (p.etiqueta) imgBox.appendChild(el('span', 'c-badge', p.etiqueta));
+          const im = el('img'); im.src = src; im.alt = p.titulo || '';
+          imgBox.appendChild(im); card.appendChild(imgBox);
+        }
+        const body = el('div', 'c-body'), info = el('div');
+        info.appendChild(el('span', 'c-cat', p.categoria || 'Digital'));
+        info.appendChild(el('h3', 'c-title', p.titulo || ''));
+        info.appendChild(el('p', 'c-desc', p.descripcion || ''));
+        body.appendChild(info);
+
+        const foot = el('div', 'c-foot'), pBox = el('div');
+        pBox.appendChild(el('span', 'p-lbl', 'Precio'));
+        pBox.appendChild(el('span', 'p-val', p.precio || ''));
+        foot.appendChild(pBox);
+
+        const btn = el('a', 'btn-buy', 'Lo quiero');
+        btn.href = wa(cfg.whatsapp, `Hola, quiero comprar: *${p.titulo}* (${p.precio})`);
+        btn.target = '_blank';
+        foot.appendChild(btn);
+
+        body.appendChild(foot); card.appendChild(body); g.appendChild(card);
+      });
+    }
+
+    fetch('datos.json?v=' + Date.now()).then(r => r.json()).then(d => {
+      cfg = d; items = d.productos || [];
+      if (d.nombreTienda) {
+        document.title = d.nombreTienda;
+        document.getElementById('store-name').textContent = d.nombreTienda;
+        document.getElementById('f-copy').textContent = `© ${new Date().getFullYear()} ${d.nombreTienda}. Entrega digital por WhatsApp.`;
+      }
+      const top = document.getElementById('wa-top');
+      top.href = wa(d.whatsapp, 'Hola, vengo de tu tienda web');
+      top.target = '_blank';
+
+      slides = (d.banners && d.banners.length) ? d.banners : [{ titulo: d.bannerTitulo, subtitulo: d.bannerSubtitulo, imagen: d.bannerImagen }];
+      showSlide(0); startSlider();
+
+      const cBox = document.getElementById('cats');
+      ['Todos', ...new Set(items.map(p => p.categoria || 'General'))].forEach(c => {
+        const b = el('button', 'f-btn' + (c === catSel ? ' active' : ''), c);
+        b.onclick = () => {
+          catSel = c;
+          [...cBox.children].forEach(x => x.classList.remove('active'));
+          b.classList.add('active'); draw();
+        };
+        cBox.appendChild(b);
+      });
+      draw();
+    });
+    document.getElementById('q').addEventListener('input', draw);
+  </script>
+</body>
+</html>
+
