@@ -1,8 +1,13 @@
 {
   "nombreTienda": "Mi Tienda Digital",
   "whatsapp": "51999999999",
+  "bannerTitulo": "Mi Tienda Virtual",
+  "bannerSubtitulo": "para toda la familia",
+  "bannerImagen": "/img/banner.jpg",
   "productos": [
     {
+      "etiqueta": "Lo Nuevo",
+      "categoria": "Cursos",
       "titulo": "Guía Digital de Ejemplo",
       "descripcion": "Aprende paso a paso con este material descargable.",
       "precio": "S/ 35.00",
