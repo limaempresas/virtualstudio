@@ -110,8 +110,9 @@
   <script>
     let items = [], cfg = {}, catSel = 'Todos', slides = [], slideIdx = 0, slideTimer, savedScrollY = 0;
     
-    const wa = (p, t) => 'https:' + 'https://wa.me' + String(p || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
-    const waShare = t => 'https:' + 'https://wa.me' + encodeURIComponent(t);
+    const wa = (p, t) => ['https:', '', 'wa.me', String(p || '').replace(/\D/g, '')].join('/') + '?text=' + encodeURIComponent(t);
+    const waShare = t => ['https:', '', 'wa.me', ''].join('/') + '?text=' + encodeURIComponent(t);
+
     const imgUrl = p => !p ? '' : (p.startsWith('http') ? p : '/' + p.replace(/^\/+/, ''));
     const el = (tag, cls, txt) => {
       const n = document.createElement(tag);
