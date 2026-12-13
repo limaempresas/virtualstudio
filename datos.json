@@ -1,9 +1,23 @@
 {
-  "nombreTienda": "Virtual Studio",
-  "whatsapp": "906407320",
   "bannerTitulo": "Impulsa tus resultados hoy mismo",
   "bannerSubtitulo": "Explora nuestro Catálogo Digital y recibe tu acceso directo por WhatsApp en minutos",
   "bannerImagen": "/img/banner.jpg",
+  "nombreTienda": "Virtual Studio",
+  "whatsapp": "906407320",
+  "banners": [
+    {
+      "etiqueta": "Descarga Inmediata",
+      "titulo": "Bueno ",
+      "subtitulo": "Excelente",
+      "imagen": "/img/banner.jpg"
+    },
+    {
+      "etiqueta": "Descarga Inmediata y Completa",
+      "titulo": "Buena ",
+      "subtitulo": "excelente",
+      "imagen": "/img/Angie Jibaja - 10.jpg"
+    }
+  ],
   "productos": [
     {
       "etiqueta": "Nuevo",
