@@ -18,22 +18,30 @@ content:
       - name: whatsapp
         label: Número de WhatsApp (ej. 51999888777)
         type: string
-      - name: bannerTitulo
-        label: Título del Banner Principal
-        type: string
-      - name: bannerSubtitulo
-        label: Subtítulo del Banner Principal
-        type: text
-      - name: bannerImagen
-        label: Imagen del Banner Principal
-        type: image
+      - name: banners
+        label: Banners del Carrusel Principal
+        type: object
+        list: true
+        fields:
+          - name: etiqueta
+            label: Etiqueta superior (ej. Descarga inmediata)
+            type: string
+          - name: titulo
+            label: Título del Banner
+            type: string
+          - name: subtitulo
+            label: Subtítulo del Banner
+            type: text
+          - name: imagen
+            label: Imagen del Banner
+            type: image
       - name: productos
         label: Lista de Productos
         type: object
         list: true
         fields:
           - name: etiqueta
-            label: Etiqueta destacada (ej. Más vendido, Oferta, Nuevo)
+            label: Etiqueta destacada (ej. Más vendido, Oferta)
             type: string
           - name: categoria
             label: Categoría (ej. Guías, Cursos, Plantillas)
