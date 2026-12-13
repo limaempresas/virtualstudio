@@ -16,13 +16,28 @@ content:
         label: Nombre de tu Tienda
         type: string
       - name: whatsapp
-        label: Número de WhatsApp (con código de país, ej. 51999888777)
+        label: Número de WhatsApp (ej. 51999888777)
         type: string
+      - name: bannerTitulo
+        label: Título del Banner Principal
+        type: string
+      - name: bannerSubtitulo
+        label: Subtítulo del Banner Principal
+        type: text
+      - name: bannerImagen
+        label: Imagen del Banner Principal
+        type: image
       - name: productos
         label: Lista de Productos
         type: object
         list: true
         fields:
+          - name: etiqueta
+            label: Etiqueta destacada (ej. Más vendido, Oferta, Nuevo)
+            type: string
+          - name: categoria
+            label: Categoría (ej. Guías, Cursos, Plantillas)
+            type: string
           - name: titulo
             label: Nombre del Producto
             type: string
@@ -30,9 +45,8 @@ content:
             label: Descripción corta
             type: text
           - name: precio
-            label: Precio (ej. S/ 29.00 o $10 USD)
+            label: Precio (ej. S/ 35.00)
             type: string
           - name: imagen
             label: Imagen de portada
             type: image
-
