@@ -64,10 +64,13 @@
     .detail-cat { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--verde); letter-spacing: 0.05em; }
     .detail-title { font-size: 2rem; font-weight: 800; margin: 10px 0 16px; line-height: 1.2; }
     .detail-desc { font-size: 1.05rem; color: var(--gris); white-space: pre-line; line-height: 1.7; margin-bottom: 28px; }
-    .detail-box { background: #f8fafc; border: 1px solid var(--borde); border-radius: 16px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .detail-box { background: #f8fafc; border: 1px solid var(--borde); border-radius: 16px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .detail-price { font-size: 2rem; font-weight: 800; color: var(--texto); }
-    .btn-wa-big { background: var(--verde); color: #fff; text-decoration: none; font-weight: 800; font-size: 1rem; padding: 15px 30px; border-radius: 99px; display: inline-block; box-shadow: 0 6px 16px rgba(5,150,105,0.25); }
+    .detail-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-wa-big { background: var(--verde); color: #fff; text-decoration: none; font-weight: 800; font-size: 0.95rem; padding: 14px 26px; border-radius: 99px; display: inline-block; box-shadow: 0 6px 16px rgba(5,150,105,0.25); }
     .btn-wa-big:hover { background: var(--verde-oscuro); }
+    .btn-share { background: #fff; color: var(--texto); border: 1px solid var(--borde); text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 14px 20px; border-radius: 99px; display: inline-block; }
+    .btn-share:hover { border-color: var(--verde); color: var(--verde); }
     .rel-sec { margin-top: 56px; }
     .rel-sec h3 { font-size: 1.45rem; font-weight: 800; margin-bottom: 22px; }
     .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
@@ -102,20 +105,12 @@
         </div>
         <div class="detail-box">
           <div><span class="p-lbl">Precio total</span><span class="detail-price" id="d-price"></span></div>
-          <a id="d-wa" href="#" target="_blank" class="btn-wa-big">Comprar por WhatsApp</a>
-        </div>
-      </div>
-    </div>
-    <div class="rel-sec" id="rel-wrap" style="display:none;">
-      <h3>También te puede interesar</h3>
-      <div class="rel-grid" id="rel-grid"></div>
-    </div>
-  </section>
-
-  <footer><p id="f-copy">© 2026 Virtual Studio. Todos los derechos reservados.</p></footer>
+          <div class="detail-actions">
+            <a id="d-wa" href="#" target="_blank" class="btn-wa-big">Comprar por WhatsApp</a>
   <script>
     let items = [], cfg = {}, catSel = 'Todos', slides = [], slideIdx = 0, slideTimer, savedScrollY = 0;
     const wa = (p, t) => 'https://' + 'wa.me/' + String(p || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
+    const waShare = t => 'https://' + 'wa.me/?text=' + encodeURIComponent(t);
     const imgUrl = p => !p ? '' : (p.startsWith('http') ? p : '/' + p.replace(/^\/+/, ''));
     const el = (tag, cls, txt) => {
       const n = document.createElement(tag);
@@ -247,12 +242,23 @@
       document.getElementById('detail-view').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'instant' });
 
+      const productFullUrl = `${window.location.origin}${window.location.pathname}?producto=${index}`;
       document.title = `${p.titulo} - ${cfg.nombreTienda || 'Virtual Studio'}`;
       document.getElementById('d-cat').textContent = p.categoria || 'Producto Digital';
       document.getElementById('d-title').textContent = p.titulo || '';
       document.getElementById('d-desc').textContent = p.descripcion || '';
       document.getElementById('d-price').textContent = p.precio || '';
-      document.getElementById('d-wa').href = wa(cfg.whatsapp, `Hola, quiero comprar: *${p.titulo}* (${p.precio})`);
+
+      document.getElementById('d-wa').href = wa(
+        cfg.whatsapp,
+        `Hola, quiero comprar: *${p.titulo}* (${p.precio})\nVer producto: ${productFullUrl}`
+      );
+      const shareBtn = document.getElementById('d-share');
+      if (shareBtn) {
+        shareBtn.href = waShare(
+          `Mira este producto en ${cfg.nombreTienda || 'Virtual Studio'}: *${p.titulo}* (${p.precio}) -> ${productFullUrl}`
+        );
+      }
 
       const src = imgUrl(p.imagen);
       if (src) {
@@ -262,7 +268,6 @@
         document.getElementById('d-media').style.display = 'none';
       }
 
-      // Productos relacionados (prioriza misma categoría y completa con otros)
       const relGrid = document.getElementById('rel-grid');
       const relWrap = document.getElementById('rel-wrap');
       relGrid.innerHTML = '';
