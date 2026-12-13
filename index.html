@@ -9,13 +9,20 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
     body { background: var(--fondo); color: var(--texto); line-height: 1.5; }
-    nav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--borde); }
+    nav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--borde); transition: 0.25s; }
     .nav-c { max-width: 1150px; margin: 0 auto; padding: 0 20px; height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; text-decoration: none; color: var(--texto); cursor: pointer; }
     .brand-bar { width: 10px; height: 32px; background: var(--verde); border-radius: 99px; }
     .search-box { flex: 1; max-width: 400px; }
     .search-box input { width: 100%; background: #f1f5f9; border: 1px solid transparent; padding: 10px 18px; border-radius: 99px; font-size: 0.9rem; outline: none; }
     .btn-wa { background: var(--verde); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.875rem; padding: 10px 20px; border-radius: 99px; }
+
+    /* Franja verde y logo blanco en página de producto */
+    nav.green-nav { background: linear-gradient(135deg, #064e3b, #065f46, #0f766e); border-bottom-color: transparent; }
+    nav.green-nav .brand { color: #fff; }
+    nav.green-nav .brand-bar { background: #fff; }
+    nav.green-nav .btn-wa { background: #fff; color: var(--verde-oscuro); }
+
     .hero { position: relative; background: linear-gradient(135deg, #064e3b, #065f46, #0f766e); color: #fff; overflow: hidden; }
     .hero-track { display: flex; will-change: transform; }
     .hero-slide { min-width: 100%; padding: 48px 20px 58px; display: flex; align-items: center; }
@@ -109,10 +116,8 @@
   <footer><p id="f-copy">© 2026 Virtual Studio. Todos los derechos reservados.</p></footer>
   <script>
     let items = [], cfg = {}, catSel = 'Todos', slides = [], slideIdx = 0, slideTimer, savedScrollY = 0;
-    
     const wa = (p, t) => ['https:', '', 'wa.me', String(p || '').replace(/\D/g, '')].join('/') + '?text=' + encodeURIComponent(t);
     const waShare = t => ['https:', '', 'wa.me', ''].join('/') + '?text=' + encodeURIComponent(t);
-
     const imgUrl = p => !p ? '' : (p.startsWith('http') ? p : '/' + p.replace(/^\/+/, ''));
     const el = (tag, cls, txt) => {
       const n = document.createElement(tag);
@@ -227,6 +232,7 @@
     }
 
     function showHome(restoreScroll) {
+      document.querySelector('nav').classList.remove('green-nav');
       document.getElementById('detail-view').style.display = 'none';
       document.getElementById('home-view').style.display = 'block';
       document.getElementById('nav-search').style.display = '';
@@ -239,6 +245,7 @@
     function openProductPage(index) {
       const p = items[index];
       if (!p) { showHome(false); return; }
+      document.querySelector('nav').classList.add('green-nav');
       document.getElementById('home-view').style.display = 'none';
       document.getElementById('nav-search').style.display = 'none';
       document.getElementById('detail-view').style.display = 'block';
