@@ -1,0 +1,37 @@
+media:
+  input: img
+  output: /img
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: tienda
+    label: Configuración y Productos
+    type: file
+    path: datos.json
+    fields:
+      - name: nombreTienda
+        label: Nombre de tu Tienda
+        type: string
+      - name: whatsapp
+        label: Número de WhatsApp (con código de país, ej. 51999888777)
+        type: string
+      - name: productos
+        label: Lista de Productos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Nombre del Producto
+            type: string
+          - name: descripcion
+            label: Descripción corta
+            type: text
+          - name: precio
+            label: Precio (ej. S/ 29.00 o $10 USD)
+            type: string
+          - name: imagen
+            label: Imagen de portada
+            type: image
