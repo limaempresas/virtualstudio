@@ -1,3 +1,7 @@
+media:
+  input: img
+  output: /img
+
 settings:
   content:
     merge: true
@@ -12,7 +16,7 @@ content:
         label: Nombre de tu Tienda
         type: string
       - name: whatsapp
-        label: Número de WhatsApp (con código de país, ej. 5199888777)
+        label: Número de WhatsApp (con código de país, ej. 51999888777)
         type: string
       - name: productos
         label: Lista de Productos
@@ -31,3 +35,4 @@ content:
           - name: imagen
             label: Imagen de portada
             type: image
+
