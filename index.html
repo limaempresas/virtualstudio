@@ -5,49 +5,169 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tienda Digital</title>
   <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
-  <header class="bg-white shadow-sm py-6 px-4 text-center">
-    <h1 id="store-name" class="text-3xl font-bold text-gray-900">Cargando tienda...</h1>
-    <p class="text-gray-500 mt-1">Productos digitales con entrega inmediata por WhatsApp</p>
-  </header>
+<body class="bg-slate-50 text-slate-800">
 
-  <main class="max-w-5xl mx-auto p-6">
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+  <!-- Barra superior fija estilo moderno -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-8 bg-emerald-600 rounded-full"></span>
+        <span id="nav-store-name" class="text-xl font-extrabold tracking-tight text-slate-900">Cargando...</span>
+      </div>
+      
+      <div class="hidden md:flex flex-1 max-w-md">
+        <input id="search-input" type="text" placeholder="Buscar guías, plantillas, cursos..." 
+               class="w-full bg-slate-100 text-sm rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      </div>
+
+      <a id="nav-wa-btn" href="#" target="_blank" 
+         class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-sm transition">
+        Atención WhatsApp
+      </a>
+    </div>
+  </nav>
+
+  <!-- Banner Principal (Hero) estilo Banco Falabella -->
+  <section class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="inline-block bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+          Descarga digital inmediata
+        </span>
+        <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold leading-tight">
+          Impulsa tus resultados hoy mismo
+        </h1>
+        <p id="hero-subtitle" class="text-emerald-100 mt-4 text-base md:text-lg max-w-lg">
+          Explora nuestro catálogo digital y recibe tu acceso directo por WhatsApp en minutos.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#catalogo" class="bg-white text-emerald-900 hover:bg-emerald-50 font-bold px-6 py-3 rounded-full shadow transition">
+            Ver catálogo
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <img id="hero-img" src="https://placehold.co" alt="Banner" 
+             class="rounded-2xl shadow-2xl max-h-72 w-full object-cover border border-white/10">
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtros de Categoría -->
+  <section id="catalogo" class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <h2 class="text-2xl font-extrabold text-slate-900">Productos destacados para ti</h2>
+      <div id="category-filters" class="flex flex-wrap gap-2"></div>
+    </div>
+  </section>
+
+  <!-- Grilla de Productos -->
+  <main class="max-w-6xl mx-auto px-4 py-6 pb-16">
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
   </main>
 
+  <!-- Footer simple -->
+  <footer class="bg-white border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+    <p id="footer-copy">© 2026 Tienda Digital. Todos los derechos reservados.</p>
+  </footer>
+
   <script>
+    let allProducts = [];
+    let storeData = {};
+    let activeCategory = 'Todos';
+
+    function fixImgPath(path, fallback) {
+      if (!path) return fallback;
+      if (path.startsWith('http')) return path;
+      return '/' + path.replace(/^\/+/, '');
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const query = document.getElementById('search-input').value.toLowerCase();
+      grid.innerHTML = '';
+
+      const filtered = allProducts.filter(p => {
+        const matchCat = activeCategory === 'Todos' || (p.categoria || 'General') === activeCategory;
+        const matchText = p.titulo.toLowerCase().includes(query) || p.descripcion.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      filtered.forEach(prod => {
+        const msg = encodeURIComponent(`Hola, quiero adquirir: *${prod.titulo}* (${prod.precio})`);
+        const waLink = `https://wa.me{storeData.whatsapp}?text=${msg}`;
+        const imgSrc = fixImgPath(prod.imagen, 'https://placehold.co');
+        const badge = prod.etiqueta ? `<span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">${prod.etiqueta}</span>` : '';
+
+        grid.innerHTML += `
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 overflow-hidden flex flex-col transition-all duration-200">
+            <div class="relative bg-slate-100 h-52">
+              ${badge}
+              <img src="${imgSrc}" alt="${prod.titulo}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">${prod.categoria || 'Digital'}</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-1">${prod.titulo}</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">${prod.descripcion}</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs text-slate-400 block">Precio único</span>
+                  <span class="text-2xl font-extrabold text-slate-900">${prod.precio}</span>
+                </div>
+                <a href="${waLink}" target="_blank" 
+                   class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-3 rounded-full shadow-sm transition text-center">
+                  Lo quiero
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
     fetch('datos.json?v=' + Date.now())
       .then(res => res.json())
       .then(data => {
-        document.title = data.nombreTienda;
-        document.getElementById('store-name').textContent = data.nombreTienda;
-        const grid = document.getElementById('product-grid');
-        
-        data.productos.forEach(prod => {
-          const msg = encodeURIComponent(`Hola, quiero comprar el producto digital: *${prod.titulo}* (${prod.precio})`);
-          const waLink = `https://wa.me{data.whatsapp}?text=${msg}`;
-          const imgSrc = prod.imagen ? prod.imagen : 'https://placehold.co';
+        storeData = data;
+        allProducts = data.productos || [];
 
-          grid.innerHTML += `
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
-              <img src="${imgSrc}" alt="${prod.titulo}" class="w-full h-48 object-cover">
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h2 class="text-lg font-bold text-gray-900">${prod.titulo}</h2>
-                  <p class="text-sm text-gray-600 mt-2">${prod.descripcion}</p>
-                </div>
-                <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span class="text-xl font-extrabold text-gray-900">${prod.precio}</span>
-                  <a href="${waLink}" target="_blank" class="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-                    Pedir por WhatsApp
-                  </a>
-                </div>
-              </div>
-            </div>
-          `;
+        document.title = data.nombreTienda;
+        document.getElementById('nav-store-name').textContent = data.nombreTienda;
+        document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${data.nombreTienda}. Entrega digital por WhatsApp.`;
+        document.getElementById('nav-wa-btn').href = `https://wa.me{data.whatsapp}?text=${encodeURIComponent('Hola, vengo de tu tienda web y tengo una consulta')}`;
+
+        if (data.bannerTitulo) document.getElementById('hero-title').textContent = data.bannerTitulo;
+        if (data.bannerSubtitulo) document.getElementById('hero-subtitle').textContent = data.bannerSubtitulo;
+        if (data.bannerImagen) document.getElementById('hero-img').src = fixImgPath(data.bannerImagen, '');
+
+        // Generar botones de categorías
+        const cats = ['Todos', ...new Set(allProducts.map(p => p.categoria || 'General'))];
+        const filterContainer = document.getElementById('category-filters');
+        cats.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.textContent = cat;
+          btn.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition ${cat === activeCategory ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}`;
+          btn.onclick = () => {
+            activeCategory = cat;
+            Array.from(filterContainer.children).forEach(b => {
+              b.className = `px-4 py-1.5 rounded-full text-sm font-semibold transition ${b.textContent === activeCategory ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}`;
+            });
+            renderProducts();
+          };
+          filterContainer.appendChild(btn);
         });
+
+        renderProducts();
       });
+
+    document.getElementById('search-input').addEventListener('input', renderProducts);
   </script>
 </body>
 </html>
